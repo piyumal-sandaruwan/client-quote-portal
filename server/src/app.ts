@@ -23,6 +23,7 @@ export function createApp(options: { connectDatabasePerRequest?: boolean } = {})
   app.get('/api/health', (_request, response) => {
     response.status(200).json({ data: { status: 'ok' } });
   });
+  app.get('/', (_request, response) => response.redirect(302, '/index.html'));
   if (options.connectDatabasePerRequest) {
     // Connect only for API endpoints that read or write database data. Let
     // Vercel's static frontend assets and SPA fallback pass through normally.
