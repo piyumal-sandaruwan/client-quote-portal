@@ -18,6 +18,10 @@ export default tseslint.config(
     },
   },
   {
+    files: ['client/src/main.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
     files: ['server/**/*.ts'],
     languageOptions: { globals: globals.node },
   },

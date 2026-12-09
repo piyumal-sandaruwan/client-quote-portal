@@ -1,27 +1,26 @@
 # Client Quote & Lead Management Portal
 
-Full-stack internship challenge starter built as an npm-workspaces monorepo. The repository currently contains development scaffolding and an API health check only.
+A professional full-stack portal for collecting quote requests and managing leads. The React client includes a public request flow and an administrator workspace; the Express API uses MongoDB, validation, and HTTP-only cookie authentication.
 
-## Requirements
+## Requirements and setup
 
-- Node.js 22 LTS (or newer compatible LTS) and npm
-- MongoDB Atlas is planned, but no database connection is configured in this scaffold
+- Node.js 20.19 or newer and npm
+- MongoDB Atlas connection string configured in `server/.env`
+- Copy `server/.env.example` to `server/.env` and set `MONGODB_URI`, `JWT_SECRET`, and `ADMIN_SETUP_KEY`
+- Copy `client/.env.example` to `client/.env` only if you need to change the API base URL
+- Install from the repository root with `npm install`
 
-## Setup
+Start client and server together with `npm run dev`. The client is at `http://localhost:5173` (Vite may choose 5174 if that port is in use); `/api` requests proxy to Express on port 3001.
 
-1. Copy `.env.example` to `server/.env` and set values if you want to override local defaults.
-2. Install dependencies from the repository root: `npm install`.
-3. Start both development servers: `npm run dev`.
-4. Open the Vite client at `http://localhost:5173`. The API listens on `http://localhost:3001`.
-5. Check API health at `http://localhost:3001/api/health` or through the Vite proxy at `http://localhost:5173/api/health`.
+For local evaluation, seed the documented test administrator with `npm run seed:test-admin --workspace server`, then sign in at `/admin/login`. Credentials: `challenge-admin@example.com` / `DevAdmin123!ChangeMe`. This account is only for a disposable development database; the seed command refuses to run with `NODE_ENV=production`. For other environments, create the first administrator once via `POST /api/auth/setup` using the `x-admin-setup-key` header.
 
 ## Commands
 
-- `npm run dev` — run client and server together
-- `npm run dev:client` / `npm run dev:server` — run one workspace
-- `npm run lint` — lint source and configuration files
-- `npm run typecheck` — check TypeScript in both workspaces
-- `npm run build` — build both workspaces
-- `npm run format` / `npm run format:check` — format or check formatting
+- `npm run dev` — start both workspaces
+- `npm run dev:client` / `npm run dev:server` — start one workspace
+- `npm run test:client` / `npm run test:server` — run workspace tests
+- `npm run lint` — lint the repository
+- `npm run typecheck` — typecheck both workspaces
+- `npm run build` — build client and server
 
-See [docs/README.md](docs/README.md) for architecture and setup notes.
+See `docs/` for architecture, endpoint contracts, and local setup.
